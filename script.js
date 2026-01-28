@@ -252,15 +252,9 @@ function displayResults(route, totalDistance) {
     document.getElementById('results').classList.remove('hidden');
 }
 
-// Gửi dữ liệu đến n8n webhook (tùy chọn)
+// Gửi dữ liệu đến n8n webhook
 async function sendToN8N(route, totalDistance) {
-    // Thay URL này bằng webhook URL từ n8n của bạn
     const webhookURL = 'https://dwightq123.app.n8n.cloud/webhook/vrp-route';
-    
-    // Nếu chưa có webhook, bỏ qua bước này
-    if (webhookURL === 'YOUR_N8N_WEBHOOK_URL_HERE') {
-        return;
-    }
 
     const data = {
         route: route.map(point => ({
@@ -268,21 +262,27 @@ async function sendToN8N(route, totalDistance) {
             lat: point.lat,
             lng: point.lng
         })),
-        totalDistance: totalDistance,
+        totalDistance: totalDistance.toFixed(2),
+        numberOfPoints: route.length - 2,
         timestamp: new Date().toISOString()
     };
 
     try {
-        await fetch(webhookURL, {
+        const response = await fetch(webhookURL, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify(data)
         });
-        console.log('Đã gửi dữ liệu đến n8n');
+        
+        if (response.ok) {
+            console.log('✅ Đã gửi dữ liệu đến n8n thành công');
+        } else {
+            console.log('⚠️ n8n trả về status:', response.status);
+        }
     } catch (error) {
-        console.log('Không thể gửi đến n8n:', error);
+        console.error('❌ Lỗi gửi đến n8n:', error);
     }
 }
 

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống Tối ưu Tuyến Đường Giao Hàng</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🚚 Hệ Thống Tối Ưu Tuyến Đường Giao Hàng</h1>
+            <p>Sử dụng thuật toán Nearest Neighbor để tìm tuyến đường ngắn nhất</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <h2>📍 Thông Tin Điểm Giao Hàng</h2>
+                
+                <div class="input-group">
+                    <label>Điểm xuất phát (Kho hàng):</label>
+                    <input type="text" id="startPoint" placeholder="VD: Hoàn Kiếm, Hà Nội" value="Hoàn Kiếm, Hà Nội">
+                    <small>Nhập địa chỉ cụ thể (có thể ghi tên đường, quận, thành phố)</small>
+                </div>
+
+                <div class="input-group">
+                    <label>Danh sách điểm giao hàng:</label>
+                    <textarea id="deliveryPoints" rows="8" placeholder="Nhập mỗi điểm một dòng&#10;VD:&#10;Cầu Giấy, Hà Nội&#10;Đống Đa, Hà Nội&#10;Hai Bà Trưng, Hà Nội&#10;Thanh Xuân, Hà Nội"></textarea>
+                    <small>Mỗi điểm một dòng, nhập địa chỉ cụ thể</small>
+                </div>
+
+                <button id="optimizeBtn" class="btn-primary">🔍 Tối Ưu Tuyến Đường</button>
+                <button id="clearBtn" class="btn-secondary">🗑️ Xóa Tất Cả</button>
+
+                <!-- Results -->
+                <div id="results" class="results hidden">
+                    <h3>📊 Kết Quả</h3>
+                    <div class="result-item">
+                        <strong>Tổng khoảng cách:</strong>
+                        <span id="totalDistance">0 km</span>
+                    </div>
+                    <div class="result-item">
+                        <strong>Số điểm giao hàng:</strong>
+                        <span id="pointCount">0</span>
+                    </div>
+                    <div class="result-item">
+                        <strong>Thứ tự tối ưu:</strong>
+                        <div id="routeOrder"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="map-container">
+                <div id="map"></div>
+                <div class="map-legend">
+                    <div class="legend-item">
+                        <span class="legend-icon start">📍</span>
+                        <span>Điểm xuất phát</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-icon delivery">📦</span>
+                        <span>Điểm giao hàng</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-line"></span>
+                        <span>Tuyến đường tối ưu</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Algorithm Explanation -->
+        <div class="algorithm-section">
+            <h2>🧮 Thuật Toán Sử Dụng</h2>
+            <div class="algorithm-content">
+                <h3>Nearest Neighbor Algorithm (Thuật toán láng giềng gần nhất)</h3>
+                <ol>
+                    <li>Bắt đầu từ điểm xuất phát (kho hàng)</li>
+                    <li>Tìm điểm giao hàng gần nhất chưa được thăm</li>
+                    <li>Di chuyển đến điểm đó và đánh dấu đã thăm</li>
+                    <li>Lặp lại bước 2-3 cho đến khi thăm hết tất cả điểm</li>
+                    <li>Quay về điểm xuất phát</li>
+                </ol>
+                <p><strong>Độ phức tạp:</strong> O(n²) với n là số điểm giao hàng</p>
+                <p><strong>Ứng dụng:</strong> Bài toán người bán hàng (TSP - Traveling Salesman Problem), tối ưu chi phí vận chuyển</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Đồ án môn Toán Rời Rạc - Tối ưu hóa tuyến đường (VRP)</p>
+            <p>Sử dụng: Leaflet.js, OpenStreetMap, OSRM API</p>
+        </footer>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
